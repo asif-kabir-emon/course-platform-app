@@ -51,7 +51,7 @@ export const sendEmail = async ({
         user,
         pass,
       },
-    } as nodemailer.TransportOptions);
+    });
 
     const mailOptions = {
       from: `"KnowVeria" <${user}>`,

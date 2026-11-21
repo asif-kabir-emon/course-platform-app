@@ -20,8 +20,7 @@ export const lessonSchema = z
           CourseLessonType.quiz,
         ] as const,
         { message: "Select a lesson type" },
-      )
-      .default(CourseLessonType.video),
+      ),
     content: z.string().optional(),
     youtubeVideoId: z.string().optional(),
     status: z
@@ -34,8 +33,7 @@ export const lessonSchema = z
         {
           message: "Invalid lesson status",
         },
-      )
-      .default(CourseLessonStatus.public),
+      ),
   })
   .superRefine((lesson, context) => {
     if (
@@ -43,7 +41,7 @@ export const lessonSchema = z
       (lesson.youtubeVideoId?.trim().length ?? 0) < 2
     ) {
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["youtubeVideoId"],
         message: "Youtube video ID is required for a video lesson",
       });
@@ -54,7 +52,7 @@ export const lessonSchema = z
       (lesson.content?.trim().length ?? 0) < 10
     ) {
       context.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["content"],
         message: "Text lesson content must be at least 10 characters",
       });

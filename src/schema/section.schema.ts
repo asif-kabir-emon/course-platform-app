@@ -12,8 +12,7 @@ export const sectionSchema = z.object({
   status: z
     .enum([CourseSectionStatus.public, CourseSectionStatus.private] as const, {
       message: "Invalid section status",
-    })
-    .default(CourseSectionStatus.public),
+    }),
 });
 
 export const sectionDefaultValues: z.infer<typeof sectionSchema> = {

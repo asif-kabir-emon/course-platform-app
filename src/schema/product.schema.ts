@@ -32,13 +32,11 @@ export const productSchema = z.object({
     })
     .min(0, {
       message: "Product price must be at least 0",
-    })
-    .default(0),
+    }),
   status: z
     .enum([ProductStatus.public, ProductStatus.private], {
       message: "Product status is required",
-    })
-    .default(ProductStatus.private),
+    }),
   courseIds: z.array(z.string()).min(1, {
     message: "Product must have at least one course",
   }),
