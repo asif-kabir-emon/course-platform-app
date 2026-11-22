@@ -1,104 +1,69 @@
 "use client";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import UserAvatar from "@/components/UserAvatar";
+import { useClientSession } from "@/hooks/useClientSession";
 import { cn } from "@/lib/utils";
-import { User, Lock, Settings2 } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { ReactNode } from "react";
+
+const links = [
+  { href: "/profile", label: "Profile" },
+  { href: "/profile/photo", label: "Photo" },
+  { href: "/profile/security", label: "Account security" },
+  { href: "/profile/privacy", label: "Privacy" },
+];
 
 export default function ProfileLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
+  const pathname = usePathname();
+  const { session } = useClientSession();
+  const name = session?.name || session?.email?.split("@")[0] || "";
+
   return (
-    <div className="page-shell space-y-4">
-      <div className="md:hidden">
-        <MobileSideBar />
-      </div>
-      <div className="grid gap-8 md:grid-cols-[230px,minmax(0,1fr)]">
-        <div className="hidden md:block">
-          <DesktopSideBar />
-        </div>
+    <div className="layout-container py-8 sm:py-12">
+      <div className="mx-auto max-w-5xl overflow-hidden rounded-xl border border-border bg-card md:grid md:grid-cols-[240px_minmax(0,1fr)]">
+        <aside className="border-b border-border md:border-b-0 md:border-r">
+          <div className="flex items-center gap-3 px-5 py-5 md:flex-col md:gap-3 md:px-6 md:py-8 md:text-center">
+            <UserAvatar
+              imageUrl={session?.imageUrl}
+              name={name}
+              className="size-12 md:size-24"
+              fallbackClassName="text-lg md:text-3xl"
+            />
+            <div className="min-w-0">
+              <p className="truncate font-semibold">{name}</p>
+              <p className="truncate text-xs text-muted-foreground">{session?.email}</p>
+            </div>
+          </div>
+
+          <nav
+            aria-label="Account settings"
+            className="flex overflow-x-auto border-t border-border md:block md:border-t-0 md:pb-6"
+          >
+            {links.map(({ href, label }) => {
+              const active = pathname === href;
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "shrink-0 border-b-2 px-4 py-3 text-sm transition-colors md:block md:border-b-0 md:border-l-[3px] md:px-6 md:py-2.5",
+                    active
+                      ? "border-primary font-semibold text-foreground md:bg-muted/60"
+                      : "border-transparent text-muted-foreground hover:bg-muted/40 hover:text-foreground",
+                  )}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+          </nav>
+        </aside>
+
         <div className="min-w-0">{children}</div>
       </div>
     </div>
   );
 }
-
-const sidebarLinks = [
-  { href: "/profile", label: "Your Profile", icon: User },
-  { href: "/profile/change-password", label: "Change Password", icon: Lock },
-];
-
-const DesktopSideBar = () => {
-  const pathname = usePathname();
-
-  return (
-    <nav
-      className="sticky top-20 rounded-2xl border bg-card p-3 shadow-sm"
-      aria-label="Profile navigation"
-    >
-      <div className="mb-3 flex items-center gap-2 border-b px-3 pb-3 pt-1">
-        <span className="flex size-8 items-center justify-center rounded-xl bg-primary/10 text-primary">
-          <Settings2 className="size-4" />
-        </span>
-        <div>
-          <p className="text-sm font-semibold">Account settings</p>
-          <p className="text-xs text-muted-foreground">Profile & security</p>
-        </div>
-      </div>
-      <div className="flex flex-col gap-1">
-        {sidebarLinks.map(({ href, label, icon: Icon }) => {
-          const isActive = pathname === href;
-          return (
-            <Link
-              key={href}
-              href={href}
-              className={cn(
-                "flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary",
-                isActive && "bg-primary/10 font-semibold text-primary",
-              )}
-            >
-              <Icon className="size-4 shrink-0" aria-hidden="true" />
-              {label}
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-};
-
-const MobileSideBar = () => {
-  const pathname = usePathname();
-  const router = useRouter();
-
-  return (
-    <div>
-      <Select
-        onValueChange={(value) => router.push(value)}
-        defaultValue={pathname}
-      >
-        <SelectTrigger className="w-full">
-          <SelectValue placeholder="" />
-        </SelectTrigger>
-        <SelectContent>
-          {sidebarLinks.map(({ href, label }) => (
-            <SelectItem
-              key={href}
-              value={href}
-              className="my-1 cursor-pointer text-sm hover:!bg-primary/10 hover:!text-primary data-[state=checked]:bg-primary/10 data-[state=checked]:font-semibold data-[state=checked]:text-primary"
-            >
-              {label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
-  );
-};

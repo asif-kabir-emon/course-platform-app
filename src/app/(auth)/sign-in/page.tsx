@@ -117,10 +117,10 @@ const SignInContent = () => {
 
   return (
     <div className="w-full max-w-md">
-      <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-xl border border-slate-200 space-y-6 sm:space-y-7">
+      <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-xl shadow-ink/5 sm:p-9 space-y-6 sm:space-y-7">
         <div className="flex flex-col justify-center items-center gap-1">
-          <h3 className="text-gray-500 text-xl sm:text-2xl">Welcome back!</h3>
-          <h2 className="text-lg sm:text-xl text-center">
+          <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">Welcome back!</h3>
+          <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
             Sign in to{" "}
             <Link href="/" className="hover:cursor-pointer">
               {String(process.env.NEXT_PUBLIC_APP_NAME || "KV App")}
@@ -133,7 +133,7 @@ const SignInContent = () => {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {/* Email Field */}
           <div>
-            <label className="text-gray-700">Email address</label>
+            <label className="text-sm font-medium text-foreground">Email address</label>
             <Input
               type="email"
               autoComplete="email"
@@ -148,7 +148,7 @@ const SignInContent = () => {
               className="mt-1"
             />
             {errors.email && (
-              <p className="text-red-500 text-sm mt-1">
+              <p className="text-destructive text-sm mt-1">
                 {String(errors.email.message)}
               </p>
             )}
@@ -156,7 +156,7 @@ const SignInContent = () => {
 
           {/* Password Field */}
           <div>
-            <label className="text-gray-700">Password</label>
+            <label className="text-sm font-medium text-foreground">Password</label>
             <PasswordInput
               autoComplete="current-password"
               placeholder="Enter your password"
@@ -170,7 +170,7 @@ const SignInContent = () => {
               className="mt-1 h-11"
             />
             {errors.password && (
-              <p className="text-red-500 text-sm mt-1">
+              <p className="text-destructive text-sm mt-1">
                 {String(errors.password.message)}
               </p>
             )}
@@ -180,7 +180,7 @@ const SignInContent = () => {
           <div>
             <Link
               href="/forgot-password"
-              className="text-sm font-medium text-gray-700 underline underline-offset-4 hover:text-black"
+              className="text-sm font-medium text-primary hover:underline underline-offset-4"
             >
               Forgot password?
             </Link>
@@ -195,7 +195,7 @@ const SignInContent = () => {
         <hr />
 
         <div>
-          <p className="text-gray-700 text-center">
+          <p className="text-center text-sm text-muted-foreground">
             Don&apos;t have an account?{" "}
             <Link
               href={
@@ -203,7 +203,7 @@ const SignInContent = () => {
                   ? `/sign-up?redirect=${encodeURIComponent(redirectTo)}`
                   : "/sign-up"
               }
-              className="font-bold hover:underline"
+              className="font-semibold text-primary hover:underline"
             >
               Sign up
             </Link>
@@ -219,7 +219,7 @@ const SignInPage = () => {
     <Suspense
       fallback={
         <div className="w-full max-w-md">
-          <div className="h-[32rem] rounded-2xl border border-slate-200 bg-white shadow-xl" />
+          <div className="h-[32rem] rounded-2xl border border-border/80 bg-card shadow-xl" />
         </div>
       }
     >

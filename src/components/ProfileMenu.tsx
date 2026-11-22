@@ -10,6 +10,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/UserAvatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -67,28 +68,21 @@ const ProfileMenu = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="hover:!bg-none focus:!bg-none hover:cursor-pointer select-none">
-        <Avatar className="border-2 border-primary/20 ring-2 ring-primary/10 transition hover:border-primary/40">
-          <AvatarImage src={session.imageUrl} />
-          <AvatarFallback className="bg-gradient-to-br from-primary to-accent text-white">
-            {session.name
-              ? session.name.charAt(0).toUpperCase()
-              : session.email.charAt(0).toUpperCase()}
-          </AvatarFallback>
-        </Avatar>
+        <UserAvatar
+          imageUrl={session.imageUrl}
+          name={session.name || session.email}
+          className="ring-2 ring-transparent transition hover:ring-primary/30"
+        />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
         className="mt-2 rounded-xl border-border/80 p-3 shadow-xl md:min-w-[300px] select-none"
       >
         <div className="flex items-center justify-start gap-2.5 py-4">
-          <Avatar className="border-2 border-primary/20">
-            <AvatarImage src={session.imageUrl} />
-            <AvatarFallback className="bg-gradient-to-br from-primary to-accent text-white">
-              {session.name
-                ? session.name.charAt(0).toUpperCase()
-                : session.email.charAt(0).toUpperCase()}
-            </AvatarFallback>
-          </Avatar>
+          <UserAvatar
+            imageUrl={session.imageUrl}
+            name={session.name || session.email}
+          />
           <div className="min-w-0">
             <div className="font-semibold">
               {session.name || session.email.split("@")[0].toUpperCase()}

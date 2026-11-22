@@ -64,7 +64,7 @@ const CoursePage = ({ params }: { params: Promise<{ courseId: string }> }) => {
   return (
     <div className="space-y-6">
       <section className="surface-panel overflow-hidden">
-        <div className="bg-gradient-to-br from-primary/10 via-card to-accent/10 p-5 sm:p-7">
+        <div className="bg-gradient-to-br from-primary/10 via-card to-highlight/10 p-5 sm:p-7">
           <Badge variant="secondary" className="mb-3">
             Course overview
           </Badge>

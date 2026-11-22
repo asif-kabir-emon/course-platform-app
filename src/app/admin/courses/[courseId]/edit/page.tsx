@@ -177,7 +177,7 @@ const CourseSummary = ({ sections }: { sections: CourseSection[] }) => {
       label: "Lessons",
       value: lessons.length,
       icon: BookOpen,
-      tone: "text-accent",
+      tone: "text-highlight",
     },
     {
       label: "Published",

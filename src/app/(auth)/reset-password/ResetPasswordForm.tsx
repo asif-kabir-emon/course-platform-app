@@ -79,10 +79,10 @@ const ResetPasswordForm = () => {
 
   return (
     <div className="w-full max-w-md">
-      <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-xl border border-slate-200 space-y-6 sm:space-y-7">
+      <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-xl shadow-ink/5 sm:p-9 space-y-6 sm:space-y-7">
         <div className="flex flex-col justify-center items-center gap-1">
-          <h3 className="text-gray-500 text-xl sm:text-2xl">Welcome back!</h3>
-          <h2 className="text-lg sm:text-xl text-center">
+          <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">Welcome back!</h3>
+          <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
             Reset Your Password
           </h2>
         </div>
@@ -90,13 +90,13 @@ const ResetPasswordForm = () => {
         <hr />
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <p className="text-gray-500 text-sm mb-5">
+          <p className="text-muted-foreground text-sm mb-5">
             Enter your new password below. Password must be at least 8
             characters long.
           </p>
 
           <div>
-            <label className="text-gray-700">Password</label>
+            <label className="text-sm font-medium text-foreground">Password</label>
             <PasswordInput
               autoComplete="new-password"
               placeholder="Enter your password"
@@ -111,14 +111,14 @@ const ResetPasswordForm = () => {
             />
             <PasswordStrength password={watch("password")} />
             {errors.password && (
-              <p className="text-red-500 text-sm mt-1">
+              <p className="text-destructive text-sm mt-1">
                 {errors.password.message}
               </p>
             )}
           </div>
 
           <div>
-            <label className="text-gray-700">Confirm Password</label>
+            <label className="text-sm font-medium text-foreground">Confirm Password</label>
             <PasswordInput
               autoComplete="new-password"
               placeholder="Re-enter your password"
@@ -130,7 +130,7 @@ const ResetPasswordForm = () => {
               className="mt-1 h-11"
             />
             {errors.confirmPassword && (
-              <p className="text-red-500 text-sm mt-1">
+              <p className="text-destructive text-sm mt-1">
                 {errors.confirmPassword.message}
               </p>
             )}
@@ -151,7 +151,7 @@ const ResetPasswordForm = () => {
         <hr />
 
         <div>
-          <p className="text-gray-700 text-center">
+          <p className="text-center text-sm text-muted-foreground">
             <Link
               href="/"
               className="hover:underline"

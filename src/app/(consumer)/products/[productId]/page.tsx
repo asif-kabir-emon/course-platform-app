@@ -85,95 +85,62 @@ const ProductPage = ({
         </span>
       </nav>
 
-      <section className="surface-panel overflow-hidden">
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(360px,44%)]">
-          <div className="order-2 flex flex-col justify-center p-5 sm:p-8 lg:order-1 lg:p-10">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
+        <div className="min-w-0">
+          <section>
             <div className="mb-4 flex flex-wrap items-center gap-2">
-              <Badge variant="secondary">Learning bundle</Badge>
-              <Badge
-                variant="outline"
-                className="border-primary/20 bg-background/70 text-primary"
-              >
-                {formatPrice(product.data?.priceInDollar)}
-              </Badge>
+              <Badge variant="secondary">Online course</Badge>
             </div>
-            <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
               {product.data?.name}
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
               {product.data?.description}
             </p>
-            <div className="mt-5 flex flex-wrap gap-3 text-sm">
-              <span className="flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1.5">
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-muted-foreground">
+              <span className="flex items-center gap-2">
                 <BookOpen className="size-4 text-primary" />
                 {formatPlural(
                   coursesCount,
-                  {
-                    singular: "course",
-                    plural: "courses",
-                  },
-                  {
-                    includeCount: true,
-                  },
+                  { singular: "course", plural: "courses" },
+                  { includeCount: true },
                 )}
               </span>
-              <span className="flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1.5">
+              <span className="flex items-center gap-2">
                 <PlayCircle className="size-4 text-primary" />
                 {formatPlural(
                   lessonsCount,
-                  {
-                    singular: "lesson",
-                    plural: "lessons",
-                  },
-                  {
-                    includeCount: true,
-                  },
+                  { singular: "lesson", plural: "lessons" },
+                  { includeCount: true },
                 )}
               </span>
-              <span className="flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1.5">
+              <span className="flex items-center gap-2">
                 <Clock3 className="size-4 text-primary" />
-                Learn at your pace
+                Self-paced
               </span>
             </div>
-            <div className="mt-7">
-              <Suspense fallback={<SkeletonButton className="h-11 w-36" />}>
-                {product.data?.id && (
-                  <PurchaseButton
-                    productId={product.data.id}
-                    courseId={product.data.courseProducts[0]?.course.id}
-                  />
-                )}
-              </Suspense>
-            </div>
-          </div>
-          <div className="relative order-1 aspect-video min-h-56 bg-muted lg:order-2 lg:aspect-auto">
-            <Image
-              src={product.data?.imageUrl}
-              fill
-              priority
-              alt={product.data?.name}
-              sizes="(min-width: 1024px) 44vw, 100vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-foreground/15 to-transparent" />
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <section className="mt-8">
+          {/* Mobile purchase card */}
+          <div className="mt-8 lg:hidden">
+            <PurchaseCard
+              product={product.data}
+              lessonsCount={lessonsCount}
+              coursesCount={coursesCount}
+            />
+          </div>
+
+          <section className="mt-10">
         <div className="mb-5">
           <h2 className="text-2xl font-bold tracking-tight">
-            What you’ll learn
+            Course curriculum
           </h2>
           <p className="mt-1 text-muted-foreground">
-            Explore every course, section, and lesson included in this bundle.
+            Explore every section and lesson. Preview lessons are free to watch.
           </p>
         </div>
         <div
-          className={cn(
-            "grid items-start gap-6",
-            (product.data?.courseProducts.length ?? 0) > 1 && "xl:grid-cols-2",
-          )}
+          className="grid items-start gap-6"
         >
           {product.data?.courseProducts.map(
             (courseProduct: {
@@ -278,11 +245,92 @@ const ProductPage = ({
           )}
         </div>
       </section>
+        </div>
+
+        <aside className="hidden lg:block">
+          <div className="sticky top-24">
+            <PurchaseCard
+              product={product.data}
+              lessonsCount={lessonsCount}
+              coursesCount={coursesCount}
+            />
+          </div>
+        </aside>
+      </div>
     </div>
   );
 };
 
 export default ProductPage;
+
+const PurchaseCard = ({
+  product,
+  lessonsCount,
+  coursesCount,
+}: {
+  product: {
+    id: string;
+    name: string;
+    imageUrl: string;
+    priceInDollar: number;
+    courseProducts: { course: { id: string } }[];
+  };
+  lessonsCount: number;
+  coursesCount: number;
+}) => (
+  <Card className="overflow-hidden border-border/70 shadow-xl shadow-ink/5">
+    <div className="relative aspect-video bg-muted">
+      <Image
+        src={product.imageUrl}
+        fill
+        priority
+        alt={product.name}
+        sizes="(min-width: 1024px) 380px, 100vw"
+        className="object-cover"
+      />
+    </div>
+    <CardContent className="space-y-5 p-6">
+      <p className="text-3xl font-extrabold tracking-tight">
+        {formatPrice(product.priceInDollar)}
+      </p>
+      <Suspense fallback={<SkeletonButton className="h-11 w-full" />}>
+        <PurchaseButton
+          productId={product.id}
+          courseId={product.courseProducts[0]?.course.id}
+        />
+      </Suspense>
+      <div>
+        <p className="text-sm font-semibold">This purchase includes</p>
+        <ul className="mt-3 space-y-2.5 text-sm text-muted-foreground">
+          {[
+            formatPlural(
+              coursesCount,
+              { singular: "full course", plural: "full courses" },
+              { includeCount: true },
+            ),
+            formatPlural(
+              lessonsCount,
+              { singular: "video lesson", plural: "video lessons" },
+              { includeCount: true },
+            ),
+            "Quizzes and progress tracking",
+            "Lifetime access",
+            "Access on desktop and mobile",
+          ].map((item) => (
+            <li key={item} className="flex items-center gap-2.5">
+              <CheckCircle2 className="size-4 shrink-0 text-success" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="flex items-center gap-2 border-t pt-4 text-xs text-muted-foreground">
+        <LockKeyhole className="size-3.5" />
+        Secure checkout powered by Stripe
+      </p>
+    </CardContent>
+  </Card>
+);
 
 const LessonRow = ({
   lesson,
@@ -360,7 +408,7 @@ const PurchaseButton = ({
 
   if (isAdmin) {
     return (
-      <Button size="lg" asChild disabled={!courseId}>
+      <Button size="lg" className="w-full" asChild disabled={!courseId}>
         <Link href={courseId ? `/courses/${courseId}` : "/admin/courses"}>
           <BookOpen />
           Open course content
@@ -371,11 +419,11 @@ const PurchaseButton = ({
 
   if (!isLoading && userAccess?.success === false) {
     return (
-      <Button size="lg" asChild>
+      <Button size="lg" className="w-full" asChild>
         <Link
           href={`/sign-in?redirect=${encodeURIComponent(`/products/${productId}`)}`}
         >
-          Login to purchase
+          Sign in to enroll
         </Link>
       </Button>
     );
@@ -384,15 +432,15 @@ const PurchaseButton = ({
   return (
     <>
       {userAccess?.data.hasAccess ? (
-        <div className="flex w-fit items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-700">
+        <div className="flex w-full items-center justify-center gap-2 rounded-xl border border-success/20 bg-success/10 px-4 py-3 text-sm font-semibold text-success">
           <CheckCircle2 className="size-5" />
           You already own this product
         </div>
       ) : (
-        <Button size="lg" asChild>
+        <Button size="lg" className="h-12 w-full text-base" asChild>
           <Link href={`/products/${productId}/purchase`} target="_blank">
             <ShoppingBag />
-            Get this bundle
+            Enroll now
           </Link>
         </Button>
       )}

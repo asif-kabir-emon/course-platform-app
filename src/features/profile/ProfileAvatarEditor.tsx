@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import UserAvatar from "@/components/UserAvatar";
 import { Button } from "@/components/ui/button";
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader,
@@ -11,12 +11,12 @@ import { authKey } from "@/constants/AuthKey.constant";
 import { notifyClientSessionChanged } from "@/lib/clientSession";
 import Cookies from "js-cookie";
 import { Camera, ImagePlus, Move, RotateCcw, Upload, ZoomIn } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 type ImageSize = { width: number; height: number };
 
-export default function ProfileAvatarEditor({ imageUrl, name, size = "large" }: { imageUrl?: string | null; name: string; size?: "large" | "medium" }) {
+export default function ProfileAvatarEditor({ imageUrl, name, size = "large", trigger }: { imageUrl?: string | null; name: string; size?: "large" | "medium"; trigger?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [source, setSource] = useState<string>();
   const [fileName, setFileName] = useState("");
@@ -87,18 +87,15 @@ export default function ProfileAvatarEditor({ imageUrl, name, size = "large" }: 
 
   return <Dialog open={open} onOpenChange={setOpen}>
     <DialogTrigger asChild>
-      <button type="button" className="group relative rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25" aria-label="Change profile photo">
-        <Avatar className={size === "large" ? "size-32 border-4 border-background shadow-xl sm:size-36" : "size-24 border-4 border-background shadow-lg"}>
-          <AvatarImage src={imageUrl || ""} className="object-cover" />
-          <AvatarFallback className="bg-gradient-to-br from-primary to-violet-500 text-4xl font-bold text-white">{name.charAt(0).toUpperCase()}</AvatarFallback>
-        </Avatar>
-        <span className="absolute bottom-1 right-1 flex size-10 items-center justify-center rounded-full border-4 border-background bg-primary text-primary-foreground shadow-lg transition-transform group-hover:scale-110"><Camera className="size-4" /></span>
-      </button>
+      {trigger ?? <button type="button" className="group relative rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25" aria-label="Change profile photo">
+        <UserAvatar imageUrl={imageUrl} name={name} className={size === "large" ? "size-32 border-4 border-background shadow-xl sm:size-36" : "size-24 border-4 border-background shadow-lg"} fallbackClassName="text-3xl" />
+        <span className="absolute bottom-0 right-0 flex size-9 items-center justify-center rounded-full border-4 border-background bg-primary text-primary-foreground shadow-lg transition-transform group-hover:scale-110"><Camera className="size-4" /></span>
+      </button>}
     </DialogTrigger>
     <DialogContent className="max-h-[92vh] max-w-2xl overflow-y-auto p-0">
-      <div className="border-b bg-gradient-to-r from-primary/[0.12] to-violet-500/[0.08] p-6"><DialogHeader><DialogTitle className="text-2xl">Crop your profile photo</DialogTitle><DialogDescription>The saved image will be a sharp 512 × 512 square. Drag to position and use the slider to zoom.</DialogDescription></DialogHeader></div>
+      <div className="border-b bg-muted/40 p-6"><DialogHeader><DialogTitle className="text-2xl">Crop your profile photo</DialogTitle><DialogDescription>The saved image will be a sharp 512 × 512 square. Drag to position and use the slider to zoom.</DialogDescription></DialogHeader></div>
       <div className="p-6">
-        {!source ? <label className="flex min-h-80 cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-primary/25 bg-primary/[0.03] p-8 text-center transition-colors hover:bg-primary/[0.07]"><span className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary"><ImagePlus className="size-8" /></span><span className="mt-5 text-lg font-semibold">Choose a photo</span><span className="mt-1 max-w-sm text-sm text-muted-foreground">JPG, PNG, or WebP up to 10 MB. Large images are cropped locally before upload.</span><input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(event) => chooseFile(event.target.files?.[0])} /></label> : <div className="space-y-5"><div ref={cropRef} className="relative mx-auto size-[280px] touch-none cursor-move overflow-hidden rounded-full bg-slate-950 shadow-inner sm:size-[340px]" onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); dragRef.current = { x: event.clientX, y: event.clientY, originX: offset.x, originY: offset.y }; }} onPointerMove={(event) => { const drag = dragRef.current; if (!drag) return; setOffset(clampOffset({ x: drag.originX + event.clientX - drag.x, y: drag.originY + event.clientY - drag.y })); }} onPointerUp={() => { dragRef.current = undefined; }} onPointerCancel={() => { dragRef.current = undefined; }}>
+        {!source ? <label className="flex min-h-80 cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-primary/25 bg-primary/[0.03] p-8 text-center transition-colors hover:bg-primary/[0.07]"><span className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary"><ImagePlus className="size-8" /></span><span className="mt-5 text-lg font-semibold">Choose a photo</span><span className="mt-1 max-w-sm text-sm text-muted-foreground">JPG, PNG, or WebP up to 10 MB. Large images are cropped locally before upload.</span><input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(event) => chooseFile(event.target.files?.[0])} /></label> : <div className="space-y-5"><div ref={cropRef} className="relative mx-auto size-[280px] touch-none cursor-move overflow-hidden rounded-full bg-ink shadow-inner sm:size-[340px]" onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); dragRef.current = { x: event.clientX, y: event.clientY, originX: offset.x, originY: offset.y }; }} onPointerMove={(event) => { const drag = dragRef.current; if (!drag) return; setOffset(clampOffset({ x: drag.originX + event.clientX - drag.x, y: drag.originY + event.clientY - drag.y })); }} onPointerUp={() => { dragRef.current = undefined; }} onPointerCancel={() => { dragRef.current = undefined; }}>
           {/* A native image is required here because the source is a local object URL used by the crop canvas. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={source} alt="Crop preview" draggable={false} onLoad={(event) => setNatural({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight })} className="pointer-events-none absolute left-1/2 top-1/2 max-w-none select-none" style={{ width: display.width, height: display.height, transform: `translate(-50%, -50%) translate(${offset.x}px, ${offset.y}px)` }} />

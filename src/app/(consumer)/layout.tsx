@@ -8,7 +8,7 @@ export default function ConsumerLayout({
   return (
     <div className="flex min-h-screen flex-col">
       <AppNavbar />
-      <main className="mx-auto w-full max-w-[var(--content-max-width)] flex-1">
+      <main className="w-full flex-1">
         {children}
       </main>
       <AppFooter />

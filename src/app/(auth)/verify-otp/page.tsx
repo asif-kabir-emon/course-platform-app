@@ -158,10 +158,10 @@ const VerifyOtpPage = () => {
 
   return (
     <div className="w-full max-w-md">
-      <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-xl border border-slate-200 space-y-6 sm:space-y-7">
+      <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-xl shadow-ink/5 sm:p-9 space-y-6 sm:space-y-7">
         <div className="flex flex-col justify-center items-center gap-1">
-          <h3 className="text-gray-500 text-xl sm:text-2xl">Welcome</h3>
-          <h2 className="text-lg sm:text-xl text-center">
+          <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">Welcome</h3>
+          <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">
             Verify Your Account
           </h2>
         </div>
@@ -169,7 +169,7 @@ const VerifyOtpPage = () => {
         <hr />
 
         <div className="space-y-4">
-          <p className="text-gray-500 text-sm mb-5">
+          <p className="text-muted-foreground text-sm mb-5">
             We&apos;ve sent a verification code to your email address. Please
             enter the code below.
           </p>
@@ -198,7 +198,7 @@ const VerifyOtpPage = () => {
             </div>
 
             {/* Resend OTP Button with Countdown */}
-            <p className="text-gray-500 text-center">
+            <p className="text-muted-foreground text-center">
               {isResendDisabled ? (
                 <>
                   You can resend the OTP in{" "}
@@ -213,7 +213,7 @@ const VerifyOtpPage = () => {
                   <button
                     type="button"
                     onClick={handleResendOtp}
-                    className="font-bold hover:underline focus:outline-none"
+                    className="font-semibold text-primary hover:underline focus:outline-none"
                   >
                     Resend OTP
                   </button>
@@ -235,7 +235,7 @@ const VerifyOtpPage = () => {
         <hr />
 
         <div>
-          <p className="text-gray-700 text-center">
+          <p className="text-center text-sm text-muted-foreground">
             <Link href="/" className="hover:underline">
               Return to
               <span className="font-bold"> Home </span>

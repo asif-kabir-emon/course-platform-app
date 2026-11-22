@@ -59,7 +59,7 @@ const LessonQuiz = ({
 
   return (
     <section className="surface-panel overflow-hidden">
-      <div className="border-b bg-gradient-to-r from-primary/10 to-accent/10 p-5 sm:p-6">
+      <div className="border-b bg-gradient-to-r from-primary/10 to-highlight/10 p-5 sm:p-6">
         <div className="flex items-center gap-2 text-sm font-semibold text-primary">
           <CircleHelp className="size-5" />
           {assessmentLabel}

@@ -14,10 +14,13 @@ import {
   BookOpen,
   Boxes,
   GraduationCap,
+  HelpCircle,
   LayoutDashboard,
+  ListChecks,
   LogOutIcon,
   Menu,
   ReceiptText,
+  Sparkles,
   UsersRound,
 } from "lucide-react";
 import Link from "next/link";
@@ -102,11 +105,18 @@ const superAdminItems: NavItem[] = [
   },
 ];
 
+const guestItems: NavItem[] = [
+  { label: "Courses", href: "/#courses", icon: BookOpen },
+  { label: "Why us", href: "/#features", icon: Sparkles },
+  { label: "How it works", href: "/#how-it-works", icon: ListChecks },
+  { label: "FAQ", href: "/#faq", icon: HelpCircle },
+];
+
 const getNavigation = (role?: Role | null) => {
   if (role === "super_admin") return superAdminItems;
   if (role === "admin") return adminItems;
   if (role === "user") return learnerItems;
-  return [];
+  return guestItems;
 };
 
 const AppNavbar = () => {
@@ -119,17 +129,16 @@ const AppNavbar = () => {
   if (!isReady) {
     return (
       <header
-        className="h-16 border-b border-border/70 bg-white/85"
+        className="h-16 border-b border-border/60 bg-background/80"
         aria-label="Loading navigation"
       />
     );
   }
 
   return (
-    <header className="sticky top-0 z-40 flex h-16 select-none border-b border-border/70 bg-white/85 shadow-sm backdrop-blur-xl">
+    <header className="sticky top-0 z-40 flex h-16 select-none border-b border-border/60 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
       <nav className="layout-container flex items-center gap-4">
         <div className="flex min-w-0 items-center gap-2">
-          {session && (
             <div className="lg:hidden">
               <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                 <SheetTrigger asChild>
@@ -148,17 +157,17 @@ const AppNavbar = () => {
                     items={items}
                     pathname={pathname}
                     setOpen={setIsSheetOpen}
+                    isGuest={!session}
                   />
                 </SheetContent>
               </Sheet>
             </div>
-          )}
 
           <Link
             href={isAdmin ? "/admin" : "/"}
-            className="flex min-w-0 items-center gap-2 text-lg font-bold tracking-tight text-primary"
+            className="flex min-w-0 items-center gap-2.5 text-lg font-bold tracking-tight text-foreground"
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent text-sm text-white shadow-sm">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-sm text-white shadow-md shadow-primary/25">
               {(process.env.NEXT_PUBLIC_APP_NAME || "C").charAt(0)}
             </span>
             <span className="truncate">
@@ -173,7 +182,12 @@ const AppNavbar = () => {
           )}
         </div>
 
-        <div className="ml-auto hidden items-stretch gap-1 lg:flex">
+        <div
+          className={cn(
+            "hidden items-center gap-1 lg:flex",
+            session ? "ml-auto" : "mx-auto",
+          )}
+        >
           {items.map((item) => (
             <DesktopNavLink
               key={item.href}
@@ -183,13 +197,23 @@ const AppNavbar = () => {
           ))}
         </div>
 
-        <div className="ml-auto shrink-0 lg:ml-1">
+        <div
+          className={cn(
+            "ml-auto flex shrink-0 items-center gap-2",
+            session ? "lg:ml-1" : "lg:ml-0",
+          )}
+        >
           {session ? (
             <ProfileMenu />
           ) : (
-            <Button asChild>
-              <Link href="/sign-in">Sign in</Link>
-            </Button>
+            <>
+              <Button asChild variant="ghost" className="hidden sm:inline-flex">
+                <Link href="/sign-in">Sign in</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/sign-up">Get started</Link>
+              </Button>
+            </>
           )}
         </div>
       </nav>
@@ -207,8 +231,8 @@ const DesktopNavLink = ({
   <Link
     href={item.href}
     className={cn(
-      "flex items-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary",
-      active && "bg-primary/10 font-semibold text-primary",
+      "flex h-9 items-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+      active && "bg-accent font-semibold text-accent-foreground",
     )}
   >
     {item.label}
@@ -219,10 +243,12 @@ const MobileNavigation = ({
   items,
   pathname,
   setOpen,
+  isGuest,
 }: {
   items: NavItem[];
   pathname: string;
   setOpen: (open: boolean) => void;
+  isGuest: boolean;
 }) => (
   <div className="flex h-full flex-col pt-6">
     <div className="space-y-1">
@@ -247,6 +273,16 @@ const MobileNavigation = ({
       })}
     </div>
 
+    {isGuest ? (
+      <div className="mt-auto mb-6 grid gap-2">
+        <Button asChild variant="outline" onClick={() => setOpen(false)}>
+          <Link href="/sign-in">Sign in</Link>
+        </Button>
+        <Button asChild onClick={() => setOpen(false)}>
+          <Link href="/sign-up">Get started</Link>
+        </Button>
+      </div>
+    ) : (
     <Button
       type="button"
       variant="outline"
@@ -259,10 +295,12 @@ const MobileNavigation = ({
       <LogOutIcon className="size-5" />
       Sign out
     </Button>
+    )}
   </div>
 );
 
 const isActivePath = (pathname: string, item: NavItem) => {
+  if (item.href.startsWith("/#")) return false;
   if (item.href === "/admin") return pathname === "/admin";
   return pathname.startsWith(item.match ?? item.href);
 };

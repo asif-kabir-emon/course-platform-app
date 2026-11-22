@@ -14,9 +14,9 @@ export default function NotFound() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-primary/[0.08] via-background to-accent/[0.1] px-4 text-center">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-primary/[0.08] via-background to-highlight/[0.08] px-4 text-center">
       <div className="rounded-3xl border bg-card/90 p-8 backdrop-blur sm:p-12">
-        <h1 className="bg-gradient-to-r from-primary to-accent bg-clip-text text-8xl font-black text-transparent sm:text-9xl">
+        <h1 className="bg-gradient-to-r from-primary to-indigo-400 bg-clip-text text-8xl font-black text-transparent sm:text-9xl">
           404
         </h1>
         <p className="mt-4 max-w-xl text-lg text-muted-foreground sm:text-xl">
