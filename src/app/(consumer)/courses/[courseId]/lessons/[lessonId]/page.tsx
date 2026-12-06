@@ -38,6 +38,7 @@ import React, {
   use,
   useCallback,
   useEffect,
+  useRef,
   useState,
 } from "react";
 import { toast } from "sonner";
@@ -45,6 +46,7 @@ import { Textarea } from "@/components/ui/textarea";
 import LessonQuiz from "@/features/lesson/LessonQuiz";
 import { CourseLessonType } from "@/constants/CourseLessonType.constant";
 import MarkdownContent from "@/components/MarkdownContent";
+import LessonListener from "@/components/LessonListener";
 import { cn } from "@/lib/utils";
 
 const LessonPage = ({
@@ -122,6 +124,7 @@ const SuspenseBoundary = ({
   const lessonType = lesson.type ?? CourseLessonType.video;
 
   const [bookmarked, setBookmarked] = useState(false);
+  const textArticleRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (learningData?.success) {
@@ -238,6 +241,9 @@ const SuspenseBoundary = ({
           </Button>
         </div>
       )}
+      {lessonType === CourseLessonType.text && lesson.content && (
+        <LessonListener key={lesson.id} targetRef={textArticleRef} />
+      )}
       <section className="surface-panel overflow-hidden">
         {lessonType === CourseLessonType.video && (
           <div className="aspect-video bg-black">
@@ -252,7 +258,10 @@ const SuspenseBoundary = ({
           </div>
         )}
         {lessonType === CourseLessonType.text && (
-          <article className="max-w-none p-5 text-[0.98rem] sm:p-8">
+          <article
+            ref={textArticleRef}
+            className="max-w-none p-5 text-[0.98rem] sm:p-8"
+          >
             <MarkdownContent content={lesson.content || ""} />
           </article>
         )}

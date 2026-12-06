@@ -97,6 +97,12 @@
 }
 
 @layer components {
+  /* Paragraph currently read aloud by the lesson listener */
+  [data-speaking="true"] {
+    @apply rounded-md bg-primary/10 ring-4 ring-primary/10;
+    transition: background-color 0.2s ease;
+  }
+
   .layout-container {
     width: 100%;
     max-width: var(--content-max-width);
