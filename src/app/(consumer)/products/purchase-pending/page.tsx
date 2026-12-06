@@ -6,7 +6,7 @@ const PurchasePendingPage = () => {
   return (
     <div className="container my-8">
       <section className="surface-panel mx-auto max-w-2xl p-6 text-center sm:p-10">
-        <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600">
+        <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
           <Clock3 className="size-7" />
         </span>
         <h1 className="mt-5 text-2xl font-bold sm:text-3xl">

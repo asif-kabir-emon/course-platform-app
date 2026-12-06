@@ -561,7 +561,7 @@ const StaffRow = ({
           "w-fit",
           member.isDeleted
             ? "border-destructive/30 bg-destructive/5 text-destructive"
-            : "border-emerald-500/30 bg-emerald-500/10 text-emerald-700",
+            : "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
         )}
       >
         {member.isDeleted ? "Disabled" : "Active"}

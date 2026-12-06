@@ -192,7 +192,7 @@ const VerifyOtpPage = () => {
                   autoComplete={index === 0 ? "one-time-code" : "off"}
                   aria-label={`OTP digit ${index + 1}`}
                   maxLength={1}
-                  className="w-full min-w-0 aspect-square text-center text-lg border-2 border-gray-300 rounded-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  className="w-full min-w-0 aspect-square text-center text-lg border-2 border-gray-300 dark:border-border rounded-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
               ))}
             </div>

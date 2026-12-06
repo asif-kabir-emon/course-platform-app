@@ -488,7 +488,7 @@ const HeroVisual = ({
             </div>
           )}
           <div className="absolute inset-0 flex items-center justify-center">
-            <span className="flex size-16 items-center justify-center rounded-full bg-white/90 text-primary shadow-xl backdrop-blur">
+            <span className="flex size-16 items-center justify-center rounded-full bg-white/90 dark:bg-card/90 text-primary shadow-xl backdrop-blur">
               <PlayCircle className="size-8" />
             </span>
           </div>

@@ -118,13 +118,13 @@ const SortableLessonList = ({
                     <span className="hidden sm:inline">•</span>
                     <span className="inline-flex items-center gap-1">
                       {lesson.status === CourseLessonStatus.public && (
-                        <Eye className="size-3 text-emerald-600" />
+                        <Eye className="size-3 text-emerald-600 dark:text-emerald-400" />
                       )}
                       {lesson.status === CourseLessonStatus.private && (
                         <EyeOff className="size-3" />
                       )}
                       {lesson.status === CourseLessonStatus.preview && (
-                        <Video className="size-3 text-amber-600" />
+                        <Video className="size-3 text-amber-600 dark:text-amber-400" />
                       )}
                       {lesson.status}
                     </span>

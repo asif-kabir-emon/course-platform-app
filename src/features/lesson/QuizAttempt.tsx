@@ -353,9 +353,9 @@ const AttemptResultCard = ({
         className={cn(
           "mx-auto size-14",
           pending
-            ? "text-amber-600"
+            ? "text-amber-600 dark:text-amber-400"
             : result.passed
-              ? "text-emerald-600"
+              ? "text-emerald-600 dark:text-emerald-400"
               : "text-destructive",
         )}
       />

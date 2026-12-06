@@ -121,9 +121,9 @@ const AdminPage = () => {
               {reliability?.success &&
               reliability.data.failedEvents === 0 &&
               reliability.data.staleProcessingEvents === 0 ? (
-                <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="mt-0.5 size-6 shrink-0 text-emerald-600 dark:text-emerald-400" />
               ) : (
-                <AlertTriangle className="mt-0.5 size-6 shrink-0 text-amber-600" />
+                <AlertTriangle className="mt-0.5 size-6 shrink-0 text-amber-600 dark:text-amber-400" />
               )}
             </div>
             <div>
@@ -250,7 +250,7 @@ const AdminPage = () => {
                             Refunded
                           </Badge>
                         ) : (
-                          <Badge className="rounded-full bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15">
+                          <Badge className="rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15">
                             Paid
                           </Badge>
                         )}
@@ -290,10 +290,10 @@ const StatCard = ({
 }) => {
   const tones = {
     primary: "bg-primary/10 text-primary",
-    sky: "bg-sky-500/10 text-sky-600",
-    emerald: "bg-emerald-500/10 text-emerald-600",
-    amber: "bg-amber-500/10 text-amber-600",
-    rose: "bg-rose-500/10 text-rose-600",
+    sky: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+    emerald: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    amber: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    rose: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
   };
 
   return (

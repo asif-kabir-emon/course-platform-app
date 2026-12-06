@@ -90,7 +90,7 @@ const SortableSectionList = ({
               >
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                   {section.status === CourseSectionStatus.public ? (
-                    <Eye className="size-3.5 text-emerald-600" />
+                    <Eye className="size-3.5 text-emerald-600 dark:text-emerald-400" />
                   ) : (
                     <EyeOff className="size-3.5" />
                   )}

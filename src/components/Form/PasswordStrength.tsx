@@ -5,7 +5,7 @@ type PasswordStrengthProps = {
 };
 
 const levels = [
-  { label: "Enter a password", color: "bg-slate-200" },
+  { label: "Enter a password", color: "bg-slate-200 dark:bg-slate-700" },
   { label: "Weak", color: "bg-red-500" },
   { label: "Fair", color: "bg-amber-500" },
   { label: "Good", color: "bg-sky-500" },
@@ -34,7 +34,7 @@ const PasswordStrength = ({ password }: PasswordStrengthProps) => {
           <div
             key={step}
             className={cn(
-              "h-1.5 rounded-full bg-slate-200 transition-colors",
+              "h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 transition-colors",
               step <= score && level.color,
             )}
           />

@@ -135,7 +135,7 @@ const LessonQuiz = ({
         )}
 
         {!quiz.canAttempt && (
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-900">
+          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-900 dark:text-amber-300">
             {quiz.unavailableReason || "This assessment is unavailable."}
           </div>
         )}

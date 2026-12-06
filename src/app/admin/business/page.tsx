@@ -605,7 +605,7 @@ export default function BusinessPage() {
                               }
                               className={cn(
                                 item.status === "sent" &&
-                                  "border-emerald-200 bg-emerald-50 text-emerald-700",
+                                  "border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
                               )}
                             >
                               {item.status}
@@ -638,9 +638,9 @@ function KpiTile({
   tone: "emerald" | "blue" | "violet";
 }) {
   const tones = {
-    emerald: "border-emerald-200/80 bg-emerald-50/80 text-emerald-700",
-    blue: "border-blue-200/80 bg-blue-50/80 text-blue-700",
-    violet: "border-violet-200/80 bg-violet-50/80 text-violet-700",
+    emerald: "border-emerald-200/80 dark:border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    blue: "border-blue-200/80 dark:border-blue-500/30 bg-blue-50/80 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300",
+    violet: "border-violet-200/80 dark:border-violet-500/30 bg-violet-50/80 dark:bg-violet-500/10 text-violet-700 dark:text-violet-300",
   };
 
   return (
@@ -672,11 +672,11 @@ function AnalyticsStatCard({
   tone: "emerald" | "rose" | "blue" | "amber" | "violet";
 }) {
   const tones = {
-    emerald: "bg-emerald-500/10 text-emerald-700",
-    rose: "bg-rose-500/10 text-rose-700",
-    blue: "bg-blue-500/10 text-blue-700",
-    amber: "bg-amber-500/10 text-amber-700",
-    violet: "bg-violet-500/10 text-violet-700",
+    emerald: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    rose: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
+    blue: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
+    amber: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    violet: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
   };
 
   return (

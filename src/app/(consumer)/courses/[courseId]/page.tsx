@@ -84,7 +84,7 @@ const CoursePage = ({ params }: { params: Promise<{ courseId: string }> }) => {
               {lessonCount} lessons
             </span>
             <span className="flex items-center gap-2 rounded-full border bg-background/70 px-3 py-1.5">
-              <CheckCircle2 className="size-4 text-emerald-600" />
+              <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
               {completedCount} completed
             </span>
           </div>
@@ -343,7 +343,7 @@ const CourseDetailWithSessionLesson = ({
                   )}
                 >
                   {lesson.isComplete ? (
-                    <CheckCircle2 className="size-5 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   ) : (
                     <Circle className="size-5 shrink-0 text-muted-foreground" />
                   )}

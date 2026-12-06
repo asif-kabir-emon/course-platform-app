@@ -204,7 +204,7 @@ const SuspenseBoundary = ({
   return (
     <div className="space-y-5">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
           {lesson.name}
         </h1>
         {isLearnerSession && (
@@ -216,7 +216,7 @@ const SuspenseBoundary = ({
               "shrink-0 gap-2 rounded-lg transition-all self-start sm:self-center text-xs h-9",
               bookmarked
                 ? "bg-amber-500 hover:bg-amber-600 border-amber-500 text-white shadow-sm"
-                : "border-slate-200 hover:bg-slate-50 text-slate-700",
+                : "border-slate-200 dark:border-border hover:bg-slate-50 dark:hover:bg-muted/40 text-slate-700 dark:text-slate-300",
             )}
           >
             {bookmarked ? (
@@ -257,26 +257,26 @@ const SuspenseBoundary = ({
           </article>
         )}
         {lessonType === CourseLessonType.quiz && (
-          <div className="flex min-h-56 flex-col items-center justify-center bg-gradient-to-b from-blue-50/40 via-indigo-50/10 to-transparent p-8 text-center border-b border-border/50">
+          <div className="flex min-h-56 flex-col items-center justify-center bg-gradient-to-b from-blue-50/40 dark:from-blue-500/10 via-indigo-50/10 dark:via-indigo-500/5 to-transparent p-8 text-center border-b border-border/50">
             <div className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary ring-8 ring-primary/5 mb-4">
               <CircleHelp className="size-6" />
             </div>
-            <h2 className="text-xl font-bold text-slate-800">Ready to begin?</h2>
-            <p className="mt-2 max-w-lg text-sm text-slate-500 leading-relaxed">
+            <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">Ready to begin?</h2>
+            <p className="mt-2 max-w-lg text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
               Review the attempt window and quiz rules below before submitting
               your answers.
             </p>
           </div>
         )}
         {isLearnerSession && (
-          <div className="flex flex-col gap-3 border-t border-border/80 bg-slate-50/50 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex flex-col gap-3 border-t border-border/80 bg-slate-50/50 dark:bg-muted/40 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <Suspense fallback={<SkeletonButton />}>
               <div>
                 {lesson.isCompleted ? (
                   <Button
                     variant="outline"
                     disabled
-                    className="w-full border-emerald-200 bg-emerald-50 text-emerald-700 disabled:opacity-100 sm:w-auto font-medium gap-2 rounded-lg"
+                    className="w-full border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 disabled:opacity-100 sm:w-auto font-medium gap-2 rounded-lg"
                   >
                     <CheckCircle2 className="size-4 shrink-0 fill-emerald-600 text-white" />
                     <span>Completed</span>
@@ -390,12 +390,12 @@ const LessonDetailsTabs = ({
 
   return (
     <Tabs defaultValue={defaultTab} className="surface-panel overflow-hidden mt-6">
-      <div className="border-b border-border bg-[#f8fafc]/50 px-4 pt-3 sm:px-5">
+      <div className="border-b border-border bg-muted/40 px-4 pt-3 sm:px-5">
         <TabsList className="h-auto w-full justify-start rounded-none bg-transparent p-0 gap-2">
           {showAbout && (
             <TabsTrigger
               value="about"
-              className="gap-2 rounded-none border-b-2 border-transparent px-4 py-3 text-sm font-semibold shadow-none text-slate-500 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none transition-all"
+              className="gap-2 rounded-none border-b-2 border-transparent px-4 py-3 text-sm font-semibold shadow-none text-slate-500 dark:text-slate-400 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none transition-all"
             >
               <PlayCircle className="size-4" />
               About
@@ -404,7 +404,7 @@ const LessonDetailsTabs = ({
           {showLearningTools && (
             <TabsTrigger
               value="tools"
-              className="gap-2 rounded-none border-b-2 border-transparent px-4 py-3 text-sm font-semibold shadow-none text-slate-500 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none transition-all"
+              className="gap-2 rounded-none border-b-2 border-transparent px-4 py-3 text-sm font-semibold shadow-none text-slate-500 dark:text-slate-400 data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none transition-all"
             >
               <NotebookPen className="size-4" />
               Notes
@@ -414,11 +414,11 @@ const LessonDetailsTabs = ({
       </div>
       {showAbout && (
         <TabsContent value="about" className="m-0 p-5 sm:p-6">
-          <div className="max-w-none text-slate-600 leading-relaxed">
+          <div className="max-w-none text-slate-600 dark:text-slate-400 leading-relaxed">
             {description ? (
               <MarkdownContent content={description} />
             ) : (
-              <p className="leading-7 text-slate-500">No additional lesson description.</p>
+              <p className="leading-7 text-slate-500 dark:text-slate-400">No additional lesson description.</p>
             )}
           </div>
         </TabsContent>
@@ -525,7 +525,7 @@ const LessonLearningTools = ({
                 variant="outline"
                 size="sm"
                 onClick={() => setIsEditingNote(true)}
-                className="h-8 gap-1.5 text-xs text-slate-600 border-slate-200 hover:bg-slate-50 rounded-lg"
+                className="h-8 gap-1.5 text-xs text-slate-600 dark:text-slate-400 border-slate-200 dark:border-border hover:bg-slate-50 dark:hover:bg-muted/40 rounded-lg"
               >
                 <Pencil className="size-3.5" />
                 Edit
@@ -535,7 +535,7 @@ const LessonLearningTools = ({
                 size="sm"
                 onClick={removeNote}
                 disabled={isSaving}
-                className="h-8 gap-1.5 text-xs text-destructive border-slate-200 hover:bg-destructive/5 hover:border-destructive/20 rounded-lg"
+                className="h-8 gap-1.5 text-xs text-destructive border-slate-200 dark:border-border hover:bg-destructive/5 hover:border-destructive/20 rounded-lg"
               >
                 <Trash2 className="size-3.5" />
                 Remove
@@ -544,7 +544,7 @@ const LessonLearningTools = ({
           )}
         </div>
         {savedNote && !isEditingNote ? (
-          <div className="min-h-28 whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50/40 p-5 text-sm leading-6 text-slate-700 shadow-sm">
+          <div className="min-h-28 whitespace-pre-wrap rounded-xl border border-slate-200 dark:border-border bg-slate-50/40 dark:bg-muted/40 p-5 text-sm leading-6 text-slate-700 dark:text-slate-300 shadow-sm">
             {savedNote}
           </div>
         ) : (
@@ -600,7 +600,7 @@ const LessonSkeleton = () => {
       {/* Video / Content Panel Skeleton */}
       <div className="surface-panel overflow-hidden">
         <SkeletonText className="aspect-video w-full rounded-none" />
-        <div className="flex flex-col gap-3 border-t border-border/80 bg-slate-50/50 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-col gap-3 border-t border-border/80 bg-slate-50/50 dark:bg-muted/40 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <SkeletonText className="h-10 w-36 rounded-lg" />
           <div className="flex gap-2">
             <SkeletonText className="h-10 w-24 rounded-lg" />
@@ -611,7 +611,7 @@ const LessonSkeleton = () => {
 
       {/* Tabs & Content Skeleton */}
       <div className="surface-panel overflow-hidden mt-6">
-        <div className="border-b border-border bg-[#f8fafc]/50 px-4 pt-3 sm:px-5 h-12 flex gap-4">
+        <div className="border-b border-border bg-muted/40 px-4 pt-3 sm:px-5 h-12 flex gap-4">
           <SkeletonText className="h-4 w-16 mt-1" />
           <SkeletonText className="h-4 w-16 mt-1" />
         </div>
@@ -640,7 +640,7 @@ const ToLessonButton = ({
   return (
     <Button
       variant="outline"
-      className="w-full sm:w-auto gap-1.5 rounded-lg border-slate-200 text-slate-700 hover:bg-slate-50"
+      className="w-full sm:w-auto gap-1.5 rounded-lg border-slate-200 dark:border-border text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-muted/40"
       disabled={isDisabled}
       asChild
     >

@@ -115,11 +115,11 @@ function toLocalInput(value?: string | null) {
 }
 
 const statusStyles: Record<PromotionStatus, string> = {
-  draft: "border-slate-200 bg-slate-50 text-slate-700",
-  scheduled: "border-violet-200 bg-violet-50 text-violet-700",
-  active: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  paused: "border-amber-200 bg-amber-50 text-amber-700",
-  expired: "border-rose-200 bg-rose-50 text-rose-700",
+  draft: "border-slate-200 dark:border-border bg-slate-50 dark:bg-muted/40 text-slate-700 dark:text-slate-300",
+  scheduled: "border-violet-200 dark:border-violet-500/30 bg-violet-50 dark:bg-violet-500/10 text-violet-700 dark:text-violet-300",
+  active: "border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  paused: "border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  expired: "border-rose-200 dark:border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300",
 };
 
 export default function PromotionManager() {
@@ -786,10 +786,10 @@ function MiniStat({
   tone: "emerald" | "violet" | "slate" | "blue";
 }) {
   const colors = {
-    emerald: "bg-emerald-500/10 text-emerald-700",
-    violet: "bg-violet-500/10 text-violet-700",
-    slate: "bg-slate-500/10 text-slate-700",
-    blue: "bg-blue-500/10 text-blue-700",
+    emerald: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    violet: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    slate: "bg-slate-500/10 text-slate-700 dark:text-slate-300",
+    blue: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
   };
   return (
     <div className="flex items-center gap-3 rounded-2xl border bg-background/75 p-3 backdrop-blur">
@@ -856,7 +856,7 @@ function PromotionCard({
                 ? "bg-amber-500"
                 : status === "expired"
                   ? "bg-rose-400"
-                  : "bg-slate-300",
+                  : "bg-slate-300 dark:bg-slate-600",
         )}
       />
       <CardContent className="p-5">

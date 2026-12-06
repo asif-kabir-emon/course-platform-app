@@ -155,21 +155,21 @@ const GradeSummary = ({
           : `${summary.averageScore}%`,
       helper: "From calculated final grades",
       icon: BarChart3,
-      tone: "text-sky-600",
+      tone: "text-sky-600 dark:text-sky-400",
     },
     {
       label: "Passed",
       value: summary.passedAssessments,
       helper: `${summary.gradedAssessments} assessments graded`,
       icon: Award,
-      tone: "text-emerald-600",
+      tone: "text-emerald-600 dark:text-emerald-400",
     },
     {
       label: "Pending review",
       value: summary.pendingReview,
       helper: "Needs instructor grading",
       icon: Hourglass,
-      tone: "text-amber-600",
+      tone: "text-amber-600 dark:text-amber-400",
     },
   ];
 
@@ -415,7 +415,7 @@ const getAssessmentStatus = (assessment: GradeAssessment) => {
     return {
       label: "Pending review",
       icon: Clock3,
-      className: "border-amber-500/30 bg-amber-500/10 text-amber-700",
+      className: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
     };
   }
   if (!assessment.isGradable) {
@@ -436,7 +436,7 @@ const getAssessmentStatus = (assessment: GradeAssessment) => {
     return {
       label: "Passed",
       icon: CheckCircle2,
-      className: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700",
+      className: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
     };
   }
   return {
@@ -448,16 +448,16 @@ const getAssessmentStatus = (assessment: GradeAssessment) => {
 
 const getAttemptStatus = (attempt: GradeAttempt) => {
   if (attempt.status === "pending_review") {
-    return { label: "Pending review", className: "text-amber-700" };
+    return { label: "Pending review", className: "text-amber-700 dark:text-amber-300" };
   }
   if (attempt.status === "timed_out") {
-    return { label: "Time expired", className: "text-amber-700" };
+    return { label: "Time expired", className: "text-amber-700 dark:text-amber-300" };
   }
   if (!attempt.isValidGrade) {
     return { label: "Excluded", className: "text-muted-foreground" };
   }
   return attempt.passed
-    ? { label: "Passed", className: "text-emerald-700" }
+    ? { label: "Passed", className: "text-emerald-700 dark:text-emerald-300" }
     : { label: "Not passed", className: "text-destructive" };
 };
 

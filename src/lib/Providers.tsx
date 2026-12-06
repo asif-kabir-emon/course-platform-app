@@ -2,6 +2,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactNode, useState } from "react";
 import NetworkStatus from "@/components/NetworkStatus";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 const Providers = ({ children }: { children: ReactNode }) => {
   const [queryClient] = useState(
@@ -17,10 +18,12 @@ const Providers = ({ children }: { children: ReactNode }) => {
   );
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {children}
-      <NetworkStatus />
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        {children}
+        <NetworkStatus />
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 };
 

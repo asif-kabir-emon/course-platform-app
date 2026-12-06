@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "sonner";
 import Providers from "@/lib/Providers";
+import { themeInitScript } from "@/components/theme/ThemeProvider";
+import { ThemedToaster } from "@/components/theme/ThemedToaster";
 
 const sans = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -41,13 +42,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
         suppressHydrationWarning
         className={`${sans.variable} ${geistMono.variable} antialiased`}
       >
         <Providers>
           {children}
-          <Toaster position="top-right" />
+          <ThemedToaster />
         </Providers>
       </body>
     </html>

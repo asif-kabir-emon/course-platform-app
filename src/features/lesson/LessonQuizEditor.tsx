@@ -577,7 +577,7 @@ const LessonQuizEditor = ({ lessonId }: { lessonId: string }) => {
               </div>
             )}
             {question.type === "long_answer" && (
-              <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-4 text-sm text-amber-900">
+              <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-4 text-sm text-amber-900 dark:text-amber-300">
                 Long answers are saved for manual grading. They do not receive
                 automatic points.
               </div>

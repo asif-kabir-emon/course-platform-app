@@ -183,13 +183,13 @@ const CourseSummary = ({ sections }: { sections: CourseSection[] }) => {
       label: "Published",
       value: publicLessons,
       icon: Eye,
-      tone: "text-emerald-600",
+      tone: "text-emerald-600 dark:text-emerald-400",
     },
     {
       label: "Preview",
       value: previewLessons,
       icon: Video,
-      tone: "text-amber-600",
+      tone: "text-amber-600 dark:text-amber-400",
     },
   ];
 
@@ -277,11 +277,11 @@ const CurriculumEditor = ({
       <div className="rounded-xl border border-primary/15 bg-primary/5 p-4">
         <div className="grid gap-2 text-sm text-muted-foreground md:grid-cols-3">
           <div className="flex gap-2">
-            <CircleCheck className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+            <CircleCheck className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
             <span>Public content is available to enrolled learners.</span>
           </div>
           <div className="flex gap-2">
-            <Video className="mt-0.5 size-4 shrink-0 text-amber-600" />
+            <Video className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
             <span>Preview lessons can be opened before purchase.</span>
           </div>
           <div className="flex gap-2">
@@ -420,7 +420,7 @@ const CurriculumEditor = ({
                           <span>•</span>
                           <span className="inline-flex items-center gap-1 capitalize">
                             {section.status === CourseSectionStatus.public ? (
-                              <Eye className="size-3.5 text-emerald-600" />
+                              <Eye className="size-3.5 text-emerald-600 dark:text-emerald-400" />
                             ) : (
                               <EyeOff className="size-3.5" />
                             )}

@@ -236,7 +236,7 @@ export default function StripeCheckoutForm({
   return (
     <div className="space-y-4">
       {applied?.code && (
-          <div className="mx-auto flex max-w-2xl items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-800">
+          <div className="mx-auto flex max-w-2xl items-center gap-3 rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 p-4 text-emerald-800 dark:text-emerald-300">
           <CheckCircle2 className="size-5 shrink-0" />
           <div>
             <p className="font-semibold">{applied.code} applied</p>

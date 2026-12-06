@@ -156,7 +156,7 @@ const PurchaseTable = ({
                     Refunded
                   </Badge>
                 ) : (
-                  <Badge className="bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15">
+                  <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15">
                     Paid
                   </Badge>
                 )}

@@ -4,6 +4,7 @@ import ProfileMenu, { handleSignOut } from "@/components/ProfileMenu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { useClientSession } from "@/hooks/useClientSession";
 import { cn } from "@/lib/utils";
 import type { jwtPayload } from "@/types";
@@ -203,6 +204,7 @@ const AppNavbar = () => {
             session ? "lg:ml-1" : "lg:ml-0",
           )}
         >
+          <ThemeToggle />
           {session ? (
             <ProfileMenu />
           ) : (
