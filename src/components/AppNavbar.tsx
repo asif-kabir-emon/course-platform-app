@@ -130,14 +130,14 @@ const AppNavbar = () => {
   if (!isReady) {
     return (
       <header
-        className="h-16 border-b border-border/60 bg-background/80"
+        className="sticky top-0 z-40 h-16 border-b border-border/60 bg-background/80 dark:border-border dark:bg-background"
         aria-label="Loading navigation"
       />
     );
   }
 
   return (
-    <header className="sticky top-0 z-40 flex h-16 select-none border-b border-border/60 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-40 flex h-16 select-none border-b border-border/60 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 dark:border-border dark:bg-background/95 dark:supports-[backdrop-filter]:bg-background/90">
       <nav className="layout-container flex items-center gap-4">
         <div className="flex min-w-0 items-center gap-2">
             <div className="lg:hidden">

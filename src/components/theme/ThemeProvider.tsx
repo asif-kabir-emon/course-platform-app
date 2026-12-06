@@ -47,8 +47,21 @@ function resolve(theme: Theme): ResolvedTheme {
 
 function applyTheme(resolved: ResolvedTheme) {
   const root = document.documentElement;
+  if (root.classList.contains("dark") === (resolved === "dark")) {
+    root.style.colorScheme = resolved;
+    return;
+  }
+  // Switch every colour at once: without this, elements with their own
+  // transition fade at different speeds and the page flickers.
+  const style = document.createElement("style");
+  style.appendChild(
+    document.createTextNode("*,*::before,*::after{transition:none!important}"),
+  );
+  document.head.appendChild(style);
   root.classList.toggle("dark", resolved === "dark");
   root.style.colorScheme = resolved;
+  void document.body.offsetHeight; // force a reflow before re-enabling transitions
+  requestAnimationFrame(() => requestAnimationFrame(() => style.remove()));
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
