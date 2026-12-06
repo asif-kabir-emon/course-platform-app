@@ -28,17 +28,20 @@ function getCloudinaryConfig() {
   return { cloudName, apiKey, apiSecret, baseFolder };
 }
 
-export async function uploadProfileAvatar(file: File, userId: string) {
-  const { cloudName, apiKey, apiSecret, baseFolder } = getCloudinaryConfig();
-  const timestamp = Math.floor(Date.now() / 1000).toString();
-  const publicId = `profile-${userId}`;
-  const signedParams = {
-    folder: `${baseFolder}/profiles/${userId}`,
-    invalidate: "true",
-    overwrite: "true",
-    public_id: publicId,
-    timestamp,
-    unique_filename: "false",
+type SignedParams = Record<string, string>;
+
+// Signed upload to Cloudinary's image endpoint. `params` are the upload
+// options that must be included in the signature (everything except file,
+// api_key and signature).
+async function signedImageUpload(
+  file: Blob,
+  filename: string,
+  params: SignedParams,
+) {
+  const { cloudName, apiKey, apiSecret } = getCloudinaryConfig();
+  const signedParams: SignedParams = {
+    ...params,
+    timestamp: Math.floor(Date.now() / 1000).toString(),
   };
   const signaturePayload = Object.entries(signedParams)
     .sort(([left], [right]) => left.localeCompare(right))
@@ -49,7 +52,7 @@ export async function uploadProfileAvatar(file: File, userId: string) {
     .digest("hex");
 
   const formData = new FormData();
-  formData.append("file", file, `profile-${userId}.jpg`);
+  formData.append("file", file, filename);
   formData.append("api_key", apiKey);
   formData.append("signature", signature);
   Object.entries(signedParams).forEach(([key, value]) =>
@@ -66,4 +69,24 @@ export async function uploadProfileAvatar(file: File, userId: string) {
   }
 
   return result;
+}
+
+export async function uploadProfileAvatar(file: File, userId: string) {
+  const { baseFolder } = getCloudinaryConfig();
+  return signedImageUpload(file, `profile-${userId}.jpg`, {
+    folder: `${baseFolder}/profiles/${userId}`,
+    invalidate: "true",
+    overwrite: "true",
+    public_id: `profile-${userId}`,
+    unique_filename: "false",
+  });
+}
+
+// Images embedded in text lessons. Cloudinary assigns a unique public ID, so
+// uploads never overwrite each other.
+export async function uploadLessonImage(file: File) {
+  const { baseFolder } = getCloudinaryConfig();
+  return signedImageUpload(file, file.name || "lesson-image", {
+    folder: `${baseFolder}/lessons`,
+  });
 }

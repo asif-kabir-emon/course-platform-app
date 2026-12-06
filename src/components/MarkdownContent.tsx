@@ -3,6 +3,10 @@ import React, { ReactNode } from "react";
 const inlinePattern =
   /(\*\*[^*]+\*\*|~~[^~]+~~|`[^`]+`|_[^_]+_|\[[^\]]+\]\([^)]+\))/g;
 
+// A line containing only ![caption](url) renders as a figure. Only https and
+// same-site absolute paths are allowed.
+export const imagePattern = /^!\[([^\]]*)\]\(((?:https:\/\/|\/(?!\/))[^)\s]+)\)$/;
+
 const renderInline = (text: string) =>
   text.split(inlinePattern).map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**")) {
@@ -116,7 +120,25 @@ const MarkdownContent = ({ content }: { content: string }) => {
     }
     flushList();
     if (!line.trim()) return;
-    if (line.trim() === "---") {
+    const image = line.trim().match(imagePattern);
+    if (image) {
+      blocks.push(
+        <figure key={blocks.length} className="my-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={image[2]}
+            alt={image[1]}
+            loading="lazy"
+            className="mx-auto w-full rounded-lg border bg-muted/30"
+          />
+          {image[1] && (
+            <figcaption className="mt-2 text-center text-sm text-muted-foreground">
+              {image[1]}
+            </figcaption>
+          )}
+        </figure>,
+      );
+    } else if (line.trim() === "---") {
       blocks.push(<hr key={blocks.length} className="my-8 border-border" />);
     } else if (line.startsWith("# ")) {
       blocks.push(

@@ -168,4 +168,13 @@ export const lessonService = {
       method: "PATCH",
       body: JSON.stringify({ attemptId, scores, feedback }),
     }),
+  uploadLessonImage: (file: File) => {
+    const body = new FormData();
+    body.append("image", file);
+    return apiClient<{
+      success: boolean;
+      message: string;
+      data?: { url: string; publicId: string; width: number; height: number };
+    }>("/uploads/lesson-image", { method: "POST", body });
+  },
 };
