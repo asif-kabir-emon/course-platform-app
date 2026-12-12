@@ -7,7 +7,6 @@ import {
 import { useGetUserProfileQuery } from "@/hooks/profile.hook";
 import { notFound, redirect } from "next/navigation";
 import React, { Suspense, use } from "react";
-import PageHeader from "@/components/PageHeader";
 import StripeCheckoutForm from "@/features/product/StripeCheckoutForm";
 import { useClientSession } from "@/hooks/useClientSession";
 import { isAdminRole } from "@/constants/UserRole.constant";
@@ -19,7 +18,7 @@ const PurchasePage = ({
 }) => {
   return (
     <Suspense
-      fallback={<LoadingSpinner className="my-6 md:my-28 size-16 mx-auto" />}
+      fallback={<PageLoader />}
     >
       <SuspendedComponent params={params} />
     </Suspense>
@@ -27,6 +26,10 @@ const PurchasePage = ({
 };
 
 export default PurchasePage;
+
+const PageLoader = () => (
+  <LoadingSpinner className="my-6 md:my-28 size-16 mx-auto" />
+);
 
 const SuspendedComponent = ({
   params,
@@ -36,51 +39,38 @@ const SuspendedComponent = ({
   const { productId } = use(params);
   const { session, isReady } = useClientSession();
 
-  const { data: userProfile, isLoading: isFetchUserProfileData } =
+  const { data: userProfile, isLoading: isFetchingUserProfile } =
     useGetUserProfileQuery({});
-  const { data: product, isLoading: isFetchingProductData } =
+  const { data: product, isLoading: isFetchingProduct } =
     useGetProductByIdQuery(productId);
-  const { data: userAccess } = useCheckUserAccessQuery(productId);
+  const { data: userAccess, isLoading: isFetchingAccess } =
+    useCheckUserAccessQuery(productId);
 
   if (isReady && isAdminRole(session?.role)) {
     return redirect("/admin/courses");
   }
 
-  if (
-    !isFetchingProductData &&
-    (product.success === false || product.data.length === 0)
-  )
+  if (isFetchingProduct || isFetchingUserProfile) return <PageLoader />;
+
+  if (!product || product.success === false || !product.data) {
     return notFound();
-
-  if (
-    !isFetchingProductData &&
-    (product.success === true || product.data.length !== 0)
-  ) {
-    const hasAccess = userAccess?.success && userAccess?.data.hasAccess;
-    if (!isFetchUserProfileData && userProfile.success === true && hasAccess) {
-      return redirect("/courses");
-    }
-
-    if (!isFetchUserProfileData && userProfile.success === true) {
-      return (
-        <div className="container my-5">
-          <StripeCheckoutForm product={product.data} user={userProfile.data} />
-        </div>
-      );
-    }
   }
 
-  const isSignUpMode = !isFetchUserProfileData && userProfile.success === false;
+  if (!userProfile || userProfile.success === false) {
+    return redirect(`/sign-in?redirect=/products/${productId}/purchase`);
+  }
 
-  if (isSignUpMode) {
-    redirect(`/sign-in?redirect=/products/${productId}/purchase`);
+  // Wait for the access check so a user who already owns the course
+  // doesn't briefly see the checkout form before being redirected.
+  if (isFetchingAccess) return <PageLoader />;
+
+  if (userAccess?.success && userAccess?.data?.hasAccess) {
+    return redirect("/courses");
   }
 
   return (
-    <div className="container my-5 flex flex-col items-center">
-      {isSignUpMode && (
-        <PageHeader title="You need an account to make a purchase" />
-      )}
+    <div className="container my-5">
+      <StripeCheckoutForm product={product.data} user={userProfile.data} />
     </div>
   );
 };

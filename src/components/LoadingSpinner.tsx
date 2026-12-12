@@ -8,7 +8,7 @@ const LoadingSpinner = ({
 }: ComponentProps<typeof Loader2Icon>) => {
   return (
     <Loader2Icon
-      className={cn("animate-spin text-black", className)}
+      className={cn("animate-spin text-primary", className)}
       {...props}
     />
   );

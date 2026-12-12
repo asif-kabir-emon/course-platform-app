@@ -33,9 +33,10 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  Loader2,
   Tag,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type CheckoutProduct = {
   id: string;
@@ -66,6 +67,13 @@ export default function StripeCheckoutForm({
   const [checkoutReady, setCheckoutReady] = useState(false);
   const [validating, setValidating] = useState(false);
   const [error, setError] = useState("");
+
+  // Stable reference: EmbeddedCheckoutProvider must not receive a new
+  // fetchClientSecret on every render.
+  const fetchClientSecret = useCallback(
+    () => getClientSessionSecret(product, user, applied?.code ?? ""),
+    [product, user, applied?.code],
+  );
 
   useEffect(() => {
     let mounted = true;
@@ -132,7 +140,10 @@ export default function StripeCheckoutForm({
                   variant="outline"
                   className="h-12 w-full justify-between rounded-xl px-4 font-normal"
                 >
-                  <span className="truncate text-left">
+                  <span className="flex items-center gap-2 truncate text-left">
+                    {loadingPromotions && !code && (
+                      <Loader2 className="size-4 shrink-0 animate-spin" />
+                    )}
                     {code
                       ? `Selected: ${code}`
                       : loadingPromotions
@@ -225,6 +236,7 @@ export default function StripeCheckoutForm({
           </label>
           {error && <div className="rounded-xl border border-destructive/20 bg-destructive/5 p-3 text-sm text-destructive">{error}</div>}
           <Button className="h-12 w-full" onClick={continueToCheckout} disabled={validating}>
+            {validating && <Loader2 className="size-4 animate-spin" />}
             {validating ? "Checking…" : code ? "Apply code & continue" : "Continue to checkout"}
             {!validating && <ArrowRight className="size-4" />}
           </Button>
@@ -249,19 +261,21 @@ export default function StripeCheckoutForm({
           </div>
         </div>
       )}
-      <EmbeddedCheckoutProvider
-        stripe={stripeClientPromise}
-        options={{
-          fetchClientSecret: getClientSessionSecret.bind(
-            null,
-            product,
-            user,
-            applied?.code ?? "",
-          ),
-        }}
-      >
-        <EmbeddedCheckout />
-      </EmbeddedCheckoutProvider>
+      <div className="relative min-h-[480px]">
+        {/* Sits behind the Stripe iframe, visible until checkout paints over it */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-muted-foreground">
+          <Loader2 className="size-10 animate-spin text-primary" />
+          <p className="text-sm">Loading secure checkout…</p>
+        </div>
+        <div className="relative">
+          <EmbeddedCheckoutProvider
+            stripe={stripeClientPromise}
+            options={{ fetchClientSecret }}
+          >
+            <EmbeddedCheckout />
+          </EmbeddedCheckoutProvider>
+        </div>
+      </div>
     </div>
   );
 }
